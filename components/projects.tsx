@@ -8,6 +8,15 @@ import Image from "next/image"
 export function Projects() {
   const projects = [
     {
+      title: "Closingan.id",
+      description:
+        "An AI-powered sales and order management platform designed to help businesses close deals faster, reduce returns, and maintain customer loyalty. Automates everything from inventory to customer chat within an integrated AI system.",
+      technologies: ["Next.js", "TypeScript", "Supabase", "OpenAI"],
+      image: "/closingan.png?height=200&width=400",
+      website: "https://closingan.id/",
+      featured: true,
+    },
+    {
       title: "Olchat.ai",
       description:
         "An AI-powered automated customer service designed to help small and medium-sized businesses manage customer interactions efficiently. Features 24/7 AI assistant chat with Indonesian language support.",
