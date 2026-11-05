@@ -7,7 +7,7 @@ import { Contact } from "@/components/contact"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <main id="main-content" className="flex-1 bg-background text-foreground">
       <Hero />
       <About />
       <Experience />

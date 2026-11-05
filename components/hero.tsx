@@ -1,54 +1,116 @@
-import { Button } from "@/components/ui/button"
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react"
+import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 
 export function Hero() {
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-20">
-      <div className="max-w-4xl mx-auto text-center">
-        <div className="mb-8">
-          {/* <div className="w-32 h-32 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-4xl font-bold">
-            HR
-          </div> */}
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">Hashfi Ronaldi</h1>
-          <p className="text-xl md:text-2xl text-gray-600 mb-6">Full Stack Developer & Software Engineer</p>
-          <div className="flex items-center justify-center gap-4 text-gray-500 mb-8">
-            <div className="flex items-center gap-1">
-              <MapPin className="w-4 h-4" />
-              <span>Cikarang, Jawa Barat, Indonesia</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Phone className="w-4 h-4" />
-              <span>+628975418334</span>
+    <section aria-labelledby="hero-heading" className="border-b border-rule py-12 md:py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Primary Editorial Introduction */}
+          <div className="lg:col-span-8">
+            <p className="font-mono text-xs uppercase tracking-widest text-primary mb-4">
+              Full Stack Developer &amp; Software Engineer
+            </p>
+            <h1
+              id="hero-heading"
+              className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground mb-6 leading-[1.1]"
+            >
+              Hashfi Ronaldi
+            </h1>
+
+            <p className="text-base sm:text-lg text-foreground/90 mb-8 max-w-2xl leading-relaxed">
+              Proactive and results-driven software engineer with over 5 years of experience in developing tailored web
+              and mobile applications. Proficient in JavaScript, React, Angular, and Node.js. Specialized in
+              transforming data for data-driven decision-making and creating high-impact solutions.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <Link
+                href="#projects"
+                className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 active:opacity-80 transition-opacity"
+              >
+                View My Work
+              </Link>
+              <Link
+                href="#contact"
+                className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-border bg-card text-foreground text-sm font-medium hover:border-primary hover:text-primary active:bg-secondary transition-colors"
+              >
+                Get In Touch
+              </Link>
             </div>
           </div>
-        </div>
 
-        <p className="text-lg text-gray-700 mb-8 max-w-3xl mx-auto leading-relaxed">
-          Proactive and results-driven software engineer with over 5 years of experience in developing tailored web and
-          mobile applications. Proficient in JavaScript, React, Angular, and Node.js. Specialized in transforming data
-          for data-driven decision-making and creating high-impact solutions.
-        </p>
+          {/* Technical Dispatch & Coordinates Ledger */}
+          <aside
+            aria-label="Contact coordinates and active platforms"
+            className="lg:col-span-4 w-full border border-rule bg-card p-5 sm:p-6"
+          >
+            <h2 className="font-mono text-xs uppercase tracking-wider text-muted-foreground pb-3 mb-4 border-b border-rule">
+              Coordinates &amp; Direct Dispatch
+            </h2>
 
-        <div className="flex flex-wrap justify-center gap-4 mb-8">
-          <Button asChild size="lg">
-            <Link href="#projects">View My Work</Link>
-          </Button>
-          <Button variant="outline" size="lg" asChild>
-            <Link href="#contact">Get In Touch</Link>
-          </Button>
-        </div>
+            <dl className="space-y-4 text-sm">
+              <div>
+                <dt className="font-mono text-xs text-muted-foreground mb-1">Location</dt>
+                <dd className="flex items-center gap-2 text-foreground font-medium">
+                  <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                  <span>Cikarang, Jawa Barat, Indonesia</span>
+                </dd>
+              </div>
 
-        <div className="flex justify-center gap-6">
-          <Link href="mailto:hashfironaldi@gmail.com" className="text-gray-600 hover:text-blue-600 transition-colors">
-            <Mail className="w-6 h-6" />
-          </Link>
-          <Link href="#" className="text-gray-600 hover:text-blue-600 transition-colors">
-            <Github className="w-6 h-6" />
-          </Link>
-          <Link href="#" className="text-gray-600 hover:text-blue-600 transition-colors">
-            <Linkedin className="w-6 h-6" />
-          </Link>
+              <div>
+                <dt className="font-mono text-xs text-muted-foreground mb-1">Direct Phone</dt>
+                <dd>
+                  <Link
+                    href="tel:+628975418334"
+                    className="inline-flex items-center gap-2 min-h-[44px] text-foreground font-medium hover:text-primary transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                    <span className="font-mono">+628975418334</span>
+                  </Link>
+                </dd>
+              </div>
+
+              <div>
+                <dt className="font-mono text-xs text-muted-foreground mb-1">Electronic Mail</dt>
+                <dd>
+                  <Link
+                    href="mailto:hashfironaldi@gmail.com"
+                    className="inline-flex items-center gap-2 min-h-[44px] text-foreground font-medium hover:text-primary transition-colors break-all"
+                  >
+                    <Mail className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                    <span>hashfironaldi@gmail.com</span>
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+
+            <div className="mt-6 pt-4 border-t border-rule">
+              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-2">
+                Active Production Work
+              </p>
+              <div className="flex flex-col gap-1">
+                <Link
+                  href="https://www.slice.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between min-h-[44px] px-3 py-2 border border-transparent hover:border-border hover:bg-background text-sm font-medium text-foreground hover:text-primary transition-colors"
+                >
+                  <span>Slice.id</span>
+                  <ArrowUpRight className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="https://olchat.ai/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between min-h-[44px] px-3 py-2 border border-transparent hover:border-border hover:bg-background text-sm font-medium text-foreground hover:text-primary transition-colors"
+                >
+                  <span>Olchat.ai</span>
+                  <ArrowUpRight className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

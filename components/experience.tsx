@@ -1,6 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Calendar, MapPin } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 
 export function Experience() {
   const experiences = [
@@ -8,7 +6,7 @@ export function Experience() {
       title: "Frontend Developer",
       company: "Slice.id",
       location: "Jakarta",
-      period: "Jan 2024 – March 2025",
+      period: "Jan 2024 - March 2025",
       description:
         "Developing user-friendly web applications using Angular. Translating Figma design mockups into responsive interfaces for creator management solution in influencer marketing.",
       technologies: ["Angular", "Java Spring Boot"],
@@ -18,7 +16,7 @@ export function Experience() {
       title: "Full Stack Developer",
       company: "PT Platinumetrix Global Inovasi",
       location: "Jakarta",
-      period: "Jan 2020 – Jan 2024",
+      period: "Jan 2020 - Jan 2024",
       description:
         "Developed web and mobile applications based on client needs. Helped companies transform and enhance data to support business decisions and build cost-effective strategies.",
       technologies: ["React", "Angular", "NodeJs", "Javascript", "Golang", "Python"],
@@ -43,49 +41,69 @@ export function Experience() {
   ]
 
   return (
-    <section id="experience" className="py-20 px-4 bg-white">
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="border-b border-rule bg-card/50 py-12 md:py-20 px-4 sm:px-6 lg:px-8"
+    >
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">Work Experience</h2>
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-6 mb-8 border-b border-rule">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-primary mb-2">02 / Career Chronology</p>
+            <h2 id="experience-heading" className="font-serif text-3xl sm:text-4xl font-normal text-foreground">
+              Work Experience
+            </h2>
+          </div>
+          <p className="font-mono text-xs text-muted-foreground mt-2 sm:mt-0">2018 - 2025 (4 Roles)</p>
+        </div>
 
-        <div className="space-y-6">
+        <div className="divide-y divide-rule border-b border-rule">
           {experiences.map((exp, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+            <article
+              key={`${exp.company}-${index}`}
+              className="py-7 md:py-9 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
+            >
+              {/* Left Column: Period & Location Metadata */}
+              <div className="md:col-span-4 space-y-1">
+                <p className="font-mono text-sm font-medium text-foreground">{exp.period}</p>
+                <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">{exp.location}</p>
+              </div>
+
+              {/* Right Column: Role, Company, Deliverables & Stack */}
+              <div className="md:col-span-8">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
                   <div>
-                    <CardTitle className="text-xl text-gray-900">{exp.title}</CardTitle>
-                    <p className="text-lg font-semibold text-blue-600">{exp.company}</p>
+                    <h3 className="font-serif text-2xl font-normal text-foreground">{exp.title}</h3>
+                    <p className="text-base font-semibold text-primary mt-0.5">{exp.company}</p>
                   </div>
-                  <div className="flex flex-col md:items-end mt-2 md:mt-0">
-                    <div className="flex items-center gap-1 text-gray-500 text-sm">
-                      <Calendar className="w-4 h-4" />
-                      <span>{exp.period}</span>
-                    </div>
-                    <div className="flex items-center gap-1 text-gray-500 text-sm">
-                      <MapPin className="w-4 h-4" />
-                      <span>{exp.location}</span>
-                    </div>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-700 mb-4 leading-relaxed">{exp.description}</p>
-                {exp.website && (
-                  <p className="text-sm text-blue-600 mb-4">
-                    <a href={exp.website} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                      {exp.website}
+
+                  {exp.website && (
+                    <a
+                      href={exp.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 border border-border bg-background text-xs font-mono text-foreground hover:border-primary hover:text-primary transition-colors"
+                    >
+                      <span>{exp.website}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
-                  </p>
-                )}
-                <div className="flex flex-wrap gap-2">
-                  {exp.technologies.map((tech, techIndex) => (
-                    <Badge key={techIndex} variant="secondary">
-                      {tech}
-                    </Badge>
-                  ))}
+                  )}
                 </div>
-              </CardContent>
-            </Card>
+
+                <p className="text-foreground/90 mb-5 leading-relaxed">{exp.description}</p>
+
+                <ul aria-label={`Technologies used at ${exp.company}`} className="flex flex-wrap gap-2">
+                  {exp.technologies.map((tech) => (
+                    <li
+                      key={tech}
+                      className="font-mono text-xs px-2.5 py-1 border border-rule bg-background text-foreground"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           ))}
         </div>
       </div>
