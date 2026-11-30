@@ -14,7 +14,7 @@ export function Navigation() {
   useEffect(() => {
     setMounted(true)
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24)
+      setIsScrolled(window.scrollY > 16)
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && isOpen) {
@@ -30,11 +30,11 @@ export function Navigation() {
   }, [isOpen])
 
   const navItems = [
-    { index: "01", href: "#about", label: "About" },
-    { index: "02", href: "#experience", label: "Experience" },
-    { index: "03", href: "#projects", label: "Projects" },
-    { index: "04", href: "#skills", label: "Skills" },
-    { index: "05", href: "#contact", label: "Contact" },
+    { href: "#about", label: "About" },
+    { href: "#experience", label: "Experience" },
+    { href: "#projects", label: "Projects" },
+    { href: "#skills", label: "Skills" },
+    { href: "#contact", label: "Contact" },
   ]
 
   const toggleTheme = () => {
@@ -43,32 +43,31 @@ export function Navigation() {
 
   return (
     <header
-      className={`sticky top-0 w-full z-50 border-b border-rule transition-colors duration-150 ${
-        isScrolled ? "bg-background" : "bg-background"
+      className={`sticky top-0 w-full z-50 border-b border-rule transition-all duration-200 ${
+        isScrolled ? "bg-background/90 backdrop-blur-md shadow-sm" : "bg-background"
       }`}
     >
       <nav aria-label="Primary navigation" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 min-h-[44px] font-serif text-xl font-semibold tracking-tight text-foreground hover:text-primary transition-colors"
+            className="inline-flex items-center gap-3 min-h-[44px] text-lg font-bold tracking-tight text-foreground hover:text-primary transition-colors"
           >
-            <span className="font-mono text-xs uppercase tracking-widest px-1.5 py-0.5 border border-border text-muted-foreground">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-primary-foreground font-mono text-xs font-bold tracking-wider">
               HR
             </span>
             <span>Hashfi Ronaldi</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          <div className="hidden md:flex items-center gap-1 lg:gap-1.5">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 text-sm font-medium text-foreground hover:text-primary active:opacity-80 transition-colors"
+                className="inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-medium text-foreground hover:bg-secondary hover:text-primary active:opacity-80 transition-colors"
               >
-                <span className="font-mono text-xs text-muted-foreground">{item.index}</span>
-                <span>{item.label}</span>
+                {item.label}
               </Link>
             ))}
 
@@ -82,7 +81,7 @@ export function Navigation() {
                   ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`
                   : "Toggle color theme"
               }
-              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3 border border-border bg-card text-foreground hover:border-primary hover:text-primary active:bg-secondary transition-colors text-xs font-mono"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3.5 rounded-xl border border-border bg-card text-foreground hover:border-primary hover:text-primary active:bg-secondary transition-colors text-xs font-mono font-medium"
             >
               {mounted && resolvedTheme === "dark" ? (
                 <>
@@ -99,9 +98,9 @@ export function Navigation() {
 
             <Link
               href="#contact"
-              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 ml-1 bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 active:opacity-80 transition-opacity"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 ml-1.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 active:opacity-80 transition-opacity"
             >
-              Hire Me
+              Contact Hashfi
             </Link>
           </div>
 
@@ -115,7 +114,7 @@ export function Navigation() {
                   ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`
                   : "Toggle color theme"
               }
-              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 border border-border bg-card text-foreground hover:border-primary hover:text-primary active:bg-secondary transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-border bg-card text-foreground hover:border-primary hover:text-primary active:bg-secondary transition-colors"
             >
               {mounted && resolvedTheme === "dark" ? (
                 <Sun className="w-4 h-4" aria-hidden="true" />
@@ -126,7 +125,7 @@ export function Navigation() {
 
             <button
               type="button"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3 border border-border bg-card text-foreground hover:border-primary hover:text-primary active:bg-secondary transition-colors text-sm font-medium"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 rounded-xl border border-border bg-card text-foreground hover:border-primary hover:text-primary active:bg-secondary transition-colors text-sm font-medium"
               onClick={() => setIsOpen(!isOpen)}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation-menu"
@@ -155,20 +154,19 @@ export function Navigation() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex items-center gap-3 min-h-[44px] px-3 py-2.5 text-base font-medium text-foreground hover:bg-card hover:text-primary active:bg-secondary transition-colors"
+                  className="flex items-center min-h-[44px] px-3.5 py-2.5 rounded-xl text-base font-medium text-foreground hover:bg-secondary hover:text-primary active:bg-secondary transition-colors"
                   onClick={() => setIsOpen(false)}
                 >
-                  <span className="font-mono text-xs text-muted-foreground">{item.index}</span>
-                  <span>{item.label}</span>
+                  {item.label}
                 </Link>
               ))}
-              <div className="pt-3 px-3">
+              <div className="pt-3 px-1">
                 <Link
                   href="#contact"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center w-full min-h-[44px] px-4 py-2.5 bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 active:opacity-80 transition-opacity"
+                  className="flex items-center justify-center w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 active:opacity-80 transition-opacity"
                 >
-                  Hire Me
+                  Contact Hashfi
                 </Link>
               </div>
             </div>
