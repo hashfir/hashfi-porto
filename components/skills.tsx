@@ -1,90 +1,119 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Code, Database, Globe, Smartphone, Cloud, GitBranch } from "lucide-react"
-
 export function Skills() {
   const skillCategories = [
     {
+      index: "04.1",
       title: "Frontend Development",
-      icon: <Globe className="w-6 h-6" />,
       skills: ["HTML", "CSS/Bootstrap", "JavaScript", "TypeScript", "React", "Angular", "Next.js"],
       level: "Intermediate to Advanced",
     },
     {
+      index: "04.2",
       title: "Backend Development",
-      icon: <Code className="w-6 h-6" />,
       skills: ["Node.js", "Java Spring Boot", "Golang", "Python", "PHP", "REST API"],
       level: "Intermediate",
     },
     {
+      index: "04.3",
       title: "Database",
-      icon: <Database className="w-6 h-6" />,
       skills: ["MySQL", "PostgreSQL", "Supabase"],
       level: "Basic to Intermediate",
     },
     {
+      index: "04.4",
       title: "Mobile Development",
-      icon: <Smartphone className="w-6 h-6" />,
       skills: ["React Native", "Android Development"],
       level: "Intermediate",
     },
     {
+      index: "04.5",
       title: "Cloud & AI",
-      icon: <Cloud className="w-6 h-6" />,
       skills: ["OpenAI", "Supabase", "Basic Deployment"],
       level: "Basic to Intermediate",
     },
     {
+      index: "04.6",
       title: "Development Tools",
-      icon: <GitBranch className="w-6 h-6" />,
       skills: ["Git", "Jenkins", "SVN", "JBoss", "Version Control"],
       level: "Intermediate",
     },
   ]
 
-  return (
-    <section id="skills" className="py-20 px-4 bg-white">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">Skills & Technologies</h2>
+  const expertisePillars = [
+    {
+      title: "Programming Paradigms",
+      description: "Procedural Programming, Object-Oriented Programming (OOP)",
+    },
+    {
+      title: "Development Practices",
+      description: "Version Control (Git), Agile Development, Code Review",
+    },
+    {
+      title: "Deployment",
+      description: "Basic Deployment Process, CI/CD, Cloud Platforms",
+    },
+  ]
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3 text-lg">
-                  <div className="text-blue-600">{category.icon}</div>
-                  {category.title}
-                </CardTitle>
-                <p className="text-sm text-gray-600">{category.level}</p>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, skillIndex) => (
-                    <Badge key={skillIndex} variant="secondary" className="text-xs">
-                      {skill}
-                    </Badge>
-                  ))}
+  return (
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      className="border-b border-rule bg-card/50 py-12 md:py-20 px-4 sm:px-6 lg:px-8"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-6 mb-10 border-b border-rule">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-primary mb-2">
+              04 / Technical Specification Matrix
+            </p>
+            <h2 id="skills-heading" className="font-serif text-3xl sm:text-4xl font-normal text-foreground">
+              Skills &amp; Technologies
+            </h2>
+          </div>
+          <p className="font-mono text-xs text-muted-foreground mt-2 sm:mt-0">6 Core Domains</p>
+        </div>
+
+        {/* 6-Cell Architectural Capability Matrix */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-rule bg-background mb-12">
+          {skillCategories.map((category) => (
+            <div key={category.title} className="p-6 border-r border-b border-rule flex flex-col justify-between">
+              <div className="mb-5">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="font-mono text-xs text-muted-foreground">{category.index}</span>
+                  <span className="font-mono text-xs text-primary">{category.level}</span>
                 </div>
-              </CardContent>
-            </Card>
+                <h3 className="font-serif text-xl font-normal text-foreground">{category.title}</h3>
+              </div>
+
+              <ul aria-label={`${category.title} skills`} className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="font-mono text-xs px-2.5 py-1 border border-rule bg-card text-foreground"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
 
-        <div className="mt-12 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-8">
-          <h3 className="text-2xl font-semibold text-gray-900 mb-4 text-center">Programming Expertise</h3>
-          <div className="grid md:grid-cols-3 gap-6 text-center">
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Programming Paradigms</h4>
-              <p className="text-gray-700 text-sm">Procedural Programming, Object-Oriented Programming (OOP)</p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Development Practices</h4>
-              <p className="text-gray-700 text-sm">Version Control (Git), Agile Development, Code Review</p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Deployment</h4>
-              <p className="text-gray-700 text-sm">Basic Deployment Process, CI/CD, Cloud Platforms</p>
-            </div>
+        {/* Programming Expertise Ledger */}
+        <div className="border border-rule bg-background p-6 sm:p-8">
+          <div className="pb-4 mb-6 border-b border-rule flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+            <h3 className="font-serif text-2xl font-normal text-foreground">Programming Expertise</h3>
+            <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
+              Foundational Engineering Practices
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            {expertisePillars.map((pillar) => (
+              <div key={pillar.title} className="space-y-1.5">
+                <h4 className="text-base font-semibold text-foreground">{pillar.title}</h4>
+                <p className="text-sm text-foreground/90 leading-relaxed">{pillar.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

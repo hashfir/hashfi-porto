@@ -1,70 +1,79 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { GraduationCap, Award, Code, Users } from "lucide-react"
-
 export function About() {
+  const milestones = [
+    { value: "6+ Years", label: "Experience" },
+    { value: "10+ Projects", label: "Completed" },
+    { value: "Full Stack", label: "Developer" },
+    { value: "M.SIT", label: "Degree" },
+  ]
+
+  const education = [
+    {
+      degree: "Master of Information Technology (M.SIT)",
+      institution: "President University, Indonesia",
+      period: "August 2021 - June 2024",
+    },
+    {
+      degree: "Bachelor of Science (B.Sc) - Information Technology",
+      institution: "President University, Indonesia",
+      period: "September 2014 - August 2018",
+    },
+  ]
+
   return (
-    <section id="about" className="py-20 px-4">
+    <section id="about" aria-labelledby="about-heading" className="border-b border-rule py-12 md:py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold text-center text-gray-900 mb-12">About Me</h2>
-
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between pb-6 mb-10 border-b border-rule">
           <div>
-            <h3 className="text-2xl font-semibold text-gray-900 mb-4">Professional Journey</h3>
-            <p className="text-gray-700 mb-4 leading-relaxed">
-              With over 5 years of experience in software development, I've had the privilege of working on diverse
-              projects ranging from government systems to AI-powered customer service platforms. My expertise spans
-              across frontend and backend technologies, with a strong focus on creating user-centric solutions.
-            </p>
-            <p className="text-gray-700 leading-relaxed">
-              Currently, I'm working as a Frontend Developer at Slice.id, developing creator management solutions for
-              influencer marketing, while also building Olchat.ai, an AI-powered customer service platform for SMEs.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <Card>
-              <CardContent className="p-6 text-center">
-                <Code className="w-8 h-8 text-blue-600 mx-auto mb-2" />
-                <h4 className="font-semibold text-gray-900">5+ Years</h4>
-                <p className="text-sm text-gray-600">Experience</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6 text-center">
-                <Users className="w-8 h-8 text-green-600 mx-auto mb-2" />
-                <h4 className="font-semibold text-gray-900">8+ Projects</h4>
-                <p className="text-sm text-gray-600">Completed</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6 text-center">
-                <Award className="w-8 h-8 text-purple-600 mx-auto mb-2" />
-                <h4 className="font-semibold text-gray-900">Full Stack</h4>
-                <p className="text-sm text-gray-600">Developer</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-6 text-center">
-                <GraduationCap className="w-8 h-8 text-orange-600 mx-auto mb-2" />
-                <h4 className="font-semibold text-gray-900">M.SIT</h4>
-                <p className="text-sm text-gray-600">Degree</p>
-              </CardContent>
-            </Card>
+            <p className="font-mono text-xs uppercase tracking-widest text-primary mb-2">01 / Profile &amp; Academic Record</p>
+            <h2 id="about-heading" className="font-serif text-3xl sm:text-4xl font-normal text-foreground">
+              About Me
+            </h2>
           </div>
         </div>
 
-        <div className="bg-white rounded-lg p-8 shadow-sm">
-          <h3 className="text-2xl font-semibold text-gray-900 mb-6">Education</h3>
-          <div className="space-y-4">
-            <div className="border-l-4 border-blue-500 pl-4">
-              <h4 className="font-semibold text-gray-900">Master of Information Technology (M.SIT)</h4>
-              <p className="text-gray-600">President University, Indonesia</p>
-              <p className="text-sm text-gray-500">August 2021 – June 2024</p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Narrative & Key Milestones */}
+          <div className="lg:col-span-7 space-y-8">
+            <div>
+              <h3 className="font-serif text-2xl font-normal text-foreground mb-4">Professional Journey</h3>
+              <p className="text-foreground/90 mb-4 leading-relaxed">
+                With over 5 years of experience in software development, I&apos;ve had the privilege of working on
+                diverse projects ranging from government systems to AI-powered customer service platforms. My expertise
+                spans across frontend and backend technologies, with a strong focus on creating user-centric solutions.
+              </p>
+              <p className="text-foreground/90 leading-relaxed">
+                Currently, I&apos;m working as a Frontend Engineer at Bank Mandiri, building and scaling embedded
+                Progressive Web Apps (Livin&apos; Auto and Livin&apos; Food) inside the Livin&apos; by Mandiri super app,
+                while also developing AI-powered business platforms such as Closingan.id and Olchat.ai.
+              </p>
             </div>
-            <div className="border-l-4 border-green-500 pl-4">
-              <h4 className="font-semibold text-gray-900">Bachelor of Science (B.Sc) - Information Technology</h4>
-              <p className="text-gray-600">President University, Indonesia</p>
-              <p className="text-sm text-gray-500">September 2014 – August 2018</p>
+
+            <dl
+              aria-label="Career summary figures"
+              className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-rule bg-card"
+            >
+              {milestones.map((item) => (
+                <div key={item.value} className="p-4 sm:p-5 border-r border-b border-rule">
+                  <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground mt-1">{item.label}</dt>
+                  <dd className="font-serif text-2xl font-normal text-foreground order-first">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Academic Ledger */}
+          <div className="lg:col-span-5 border border-rule bg-card p-6 sm:p-8">
+            <h3 className="font-serif text-2xl font-normal text-foreground pb-4 mb-6 border-b border-rule">
+              Education
+            </h3>
+            <div className="divide-y divide-rule">
+              {education.map((entry, idx) => (
+                <div key={entry.degree} className={idx === 0 ? "pb-5" : "pt-5"}>
+                  <p className="font-mono text-xs text-primary mb-1.5">{entry.period}</p>
+                  <h4 className="text-base font-semibold text-foreground mb-1">{entry.degree}</h4>
+                  <p className="text-sm text-muted-foreground">{entry.institution}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
