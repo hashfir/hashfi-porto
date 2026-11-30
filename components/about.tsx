@@ -1,7 +1,7 @@
 export function About() {
   const milestones = [
-    { value: "5+ Years", label: "Experience" },
-    { value: "8+ Projects", label: "Completed" },
+    { value: "6+ Years", label: "Experience" },
+    { value: "10+ Projects", label: "Completed" },
     { value: "Full Stack", label: "Developer" },
     { value: "M.SIT", label: "Degree" },
   ]
@@ -42,9 +42,9 @@ export function About() {
                 spans across frontend and backend technologies, with a strong focus on creating user-centric solutions.
               </p>
               <p className="text-foreground/90 leading-relaxed">
-                Currently, I&apos;m working as a Frontend Developer at Slice.id, developing creator management solutions
-                for influencer marketing, while also building Olchat.ai, an AI-powered customer service platform for
-                SMEs.
+                Currently, I&apos;m working as a Frontend Engineer at Bank Mandiri, building and scaling embedded
+                Progressive Web Apps (Livin&apos; Auto and Livin&apos; Food) inside the Livin&apos; by Mandiri super app,
+                while also developing AI-powered business platforms such as Closingan.id and Olchat.ai.
               </p>
             </div>
 

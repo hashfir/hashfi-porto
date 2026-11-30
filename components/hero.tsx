@@ -91,12 +91,19 @@ export function Hero() {
               </p>
               <div className="flex flex-col gap-1">
                 <Link
-                  href="https://www.slice.id/"
+                  href="#projects"
+                  className="inline-flex items-center justify-between min-h-[44px] px-3 py-2 border border-transparent hover:border-border hover:bg-background text-sm font-medium text-foreground hover:text-primary transition-colors"
+                >
+                  <span>Livin&apos; by Mandiri (Auto &amp; Food PWA)</span>
+                  <ArrowUpRight className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="https://closingan.id/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-between min-h-[44px] px-3 py-2 border border-transparent hover:border-border hover:bg-background text-sm font-medium text-foreground hover:text-primary transition-colors"
                 >
-                  <span>Slice.id</span>
+                  <span>Closingan.id</span>
                   <ArrowUpRight className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
                 </Link>
                 <Link

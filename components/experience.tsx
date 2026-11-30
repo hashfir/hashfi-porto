@@ -3,6 +3,16 @@ import { ArrowUpRight } from "lucide-react"
 export function Experience() {
   const experiences = [
     {
+      title: "Frontend Engineer",
+      company: "Bank Mandiri (PT Bank Mandiri (Persero) Tbk)",
+      location: "Jakarta",
+      period: "June 2026 - Present",
+      description:
+        "Developing and scaling embedded Progressive Web Applications (PWAs) inside the Livin' by Mandiri super app ecosystem, including Livin' Auto (digital vehicle marketplace & online auto-loan simulation) and Livin' Food (integrated merchant discovery & food delivery).",
+      technologies: ["React", "TypeScript", "PWA", "WebView Integration", "REST API"],
+      website: "https://www.bankmandiri.co.id/",
+    },
+    {
       title: "Frontend Developer",
       company: "Slice.id",
       location: "Jakarta",
@@ -54,7 +64,7 @@ export function Experience() {
               Work Experience
             </h2>
           </div>
-          <p className="font-mono text-xs text-muted-foreground mt-2 sm:mt-0">2018 - 2025 (4 Roles)</p>
+          <p className="font-mono text-xs text-muted-foreground mt-2 sm:mt-0">2018 - Present (5 Roles)</p>
         </div>
 
         <div className="divide-y divide-rule border-b border-rule">
